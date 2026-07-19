@@ -1,0 +1,30 @@
+[task]
+name = "dynamo/mvcc-branching-savepoints"
+description = "Implement an MVCC Database with Snapshot Isolation and Branching Savepoints."
+
+[metadata]
+category = "Data Querying and Databases"
+subcategory = "Database engines"
+model_tested = "GPT-5.4"
+agent_tested = "Terminus-2"
+task_objective = ["implement", "debug"]
+artifact_type = ["single_script_or_program"]
+expert_time_estimate_hours = 2
+difficulty_explanation = "Requires implementing a tree-based transaction visibility mechanism."
+solution_explanation = "Use a node-based tree structure for branch isolation, and traverse parents during read."
+verification_explanation = "Tests various edge cases of branch visibility and shared mutability."
+
+[verifier]
+timeout_sec = 60.0
+
+[agent]
+timeout_sec = 3600.0
+
+[environment]
+build_timeout_sec = 600.0
+cpus = 1
+memory_mb = 2048
+storage_mb = 10240
+gpus = 0
+allow_internet = true
+mcp_servers = []
